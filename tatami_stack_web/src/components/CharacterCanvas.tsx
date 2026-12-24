@@ -94,15 +94,7 @@ const CharacterCanvas = forwardRef<CharacterCanvasHandle, CharacterCanvasProps>(
   };
 
   return (
-    <div className="relative w-full h-full flex items-center justify-center">
-      
-      {/* Background Guide Character */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none">
-        <span className="text-[10rem] font-medium text-[#E2DFD8] opacity-20">
-          {character.char}
-        </span>
-      </div>
-
+    <div className="relative w-full h-full">
       {/* Drawing Canvas */}
       <canvas
         ref={canvasRef}
@@ -115,7 +107,7 @@ const CharacterCanvas = forwardRef<CharacterCanvasHandle, CharacterCanvasProps>(
       
       {/* Stroke Order Points */}
       {showStrokeOrder && isCanvasReady && character.strokeOrder && (
-        <div className="absolute inset-0 pointer-events-none z-30">
+        <div className="absolute inset-0 pointer-events-none z-10">
           {character.strokeOrder.map((point, index) => (
             <div
               key={index}

@@ -49,7 +49,7 @@ export default function MainMenu({ onSelectPhase }: MainMenuProps) {
   return (
     <div className="w-full max-w-5xl">
       <header className="text-center mb-8 flex flex-col items-center">
-        <div className="text-5xl font-black text-[#E2DFD8] mb-1 select-none tracking-widest">畳<span className="text-[#FF3366]">積み</span></div>
+        <div className="text-5xl font-black text-[#2A2B31] mb-1 select-none tracking-widest">畳<span className="text-[#FF3366]">積み</span></div>
         <h1 className="text-4xl font-black text-[#E2DFD8] tracking-tighter">
           TATAMI <span className="text-[#FF3366]">STACK</span>
         </h1>

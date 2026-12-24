@@ -86,8 +86,8 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#1D1918] text-[#E2DFD8] font-sans selection:bg-[#FF3366]/30 selection:text-[#FF3366]">
-      <main className="relative z-10 min-h-screen flex flex-col items-center justify-center p-4">
+    <div className="min-h-full bg-[#1D1918] text-[#E2DFD8] font-sans selection:bg-[#FF3366]/30 selection:text-[#FF3366]">
+      <main className="relative z-10 min-h-full flex flex-col items-center justify-center p-4">
         <AnimatePresence mode="wait">
           {viewMode === 'main-menu' && (
             <motion.div
