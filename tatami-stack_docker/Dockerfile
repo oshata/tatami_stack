@@ -1,14 +1,14 @@
 # ==========================================
 # STAGE 1: Build the React/Vite app
 # ==========================================
-FROM node:20-slim as builder
+FROM node:22-slim AS builder
 
 # Set the working directory inside the container
 WORKDIR /app
 
 # Copy the package files and install dependencies
-COPY package.json ./
-RUN npm install
+COPY package.json package-lock.json ./
+RUN npm ci
 
 # Copy the rest of the app's source code
 COPY . .

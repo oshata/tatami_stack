@@ -1,4 +1,14 @@
 import { Character, KanjiCharacter, StudyGroup } from './types';
+import {
+  HIRAGANA_DAKUTEN_DATA,
+  HIRAGANA_COMBO_DATA,
+  HIRAGANA_VOICED_COMBO_DATA,
+  KATAKANA_DAKUTEN_DATA,
+  KATAKANA_COMBO_DATA,
+  KATAKANA_VOICED_COMBO_DATA,
+  HIRAGANA_EXTENSION_GROUPS,
+  KATAKANA_EXTENSION_GROUPS,
+} from './data/kanaExtensions';
 
 export const HIRAGANA_DATA: Character[] = [
   { char: 'あ', romaji: 'a', hint: 'Looks like an "A" with a cross.', strokeOrder: [{ x: 50, y: 30, label: '1' }, { x: 50, y: 50, label: '2' }, { x: 40, y: 70, label: '3' }] },
@@ -47,6 +57,9 @@ export const HIRAGANA_DATA: Character[] = [
   { char: 'わ', romaji: 'wa', hint: 'A wasp.', strokeOrder: [{ x: 30, y: 30, label: '1' }, { x: 50, y: 50, label: '2' }] },
   { char: 'を', romaji: 'wo', hint: 'An Olympic athlete.', strokeOrder: [{ x: 30, y: 40, label: '1' }, { x: 50, y: 50, label: '2' }, { x: 70, y: 60, label: '3' }] },
   { char: 'ん', romaji: 'n', hint: 'The letter "n".', strokeOrder: [{ x: 50, y: 50, label: '1' }] },
+  ...HIRAGANA_DAKUTEN_DATA,
+  ...HIRAGANA_COMBO_DATA,
+  ...HIRAGANA_VOICED_COMBO_DATA,
 ];
 
 export const KATAKANA_DATA: Character[] = [
@@ -96,6 +109,9 @@ export const KATAKANA_DATA: Character[] = [
   { char: 'ワ', romaji: 'wa', hint: 'A wine glass.', strokeOrder: [{ x: 30, y: 30, label: '1' }, { x: 70, y: 70, label: '2' }] },
   { char: 'ヲ', romaji: 'wo', hint: 'An Olympic athlete.', strokeOrder: [{ x: 30, y: 30, label: '1' }, { x: 30, y: 50, label: '2' }, { x: 50, y: 70, label: '3' }] },
   { char: 'ン', romaji: 'n', hint: 'The letter "n".', strokeOrder: [{ x: 30, y: 30, label: '1' }, { x: 70, y: 70, label: '2' }] },
+  ...KATAKANA_DAKUTEN_DATA,
+  ...KATAKANA_COMBO_DATA,
+  ...KATAKANA_VOICED_COMBO_DATA,
 ];
 
 export const KANJI_1_DATA: KanjiCharacter[] = [
@@ -162,6 +178,7 @@ export const HIRAGANA_GROUPS: StudyGroup[] = [
   { id: 'h-nh', name: 'na - ho', range: [20, 30] },
   { id: 'h-my', name: 'ma - yo', range: [30, 38] },
   { id: 'h-rw', name: 'ra - n', range: [38, 46] },
+  ...HIRAGANA_EXTENSION_GROUPS,
 ];
 
 export const KATAKANA_GROUPS: StudyGroup[] = [
@@ -170,6 +187,7 @@ export const KATAKANA_GROUPS: StudyGroup[] = [
   { id: 'k-nh', name: 'na - ho', range: [20, 30] },
   { id: 'k-my', name: 'ma - yo', range: [30, 38] },
   { id: 'k-rw', name: 'ra - n', range: [38, 46] },
+  ...KATAKANA_EXTENSION_GROUPS,
 ];
 
 export const KANJI_1_GROUPS: StudyGroup[] = [
