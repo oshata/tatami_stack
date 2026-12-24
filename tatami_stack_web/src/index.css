@@ -1,44 +1,181 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans JP", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-jp: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
 }
 
 :root {
   --bg: #1D1918;
+  --surface: #131417;
+  --surface-alt: #1A1C21;
+  --border: #2A2B31;
   --ink: #E2DFD8;
+  --muted: #9A948F;
+  --accent: #FF3366;
 }
 
-body {
+/* Theme: Matcha Studio (Kyoto Deep Cedar-Moss Dark) */
+html[data-theme="matcha"] {
+  --bg: #131B17;
+  --surface: #0D1410;
+  --surface-alt: #16211B;
+  --border: #26362E;
+  --ink: #E8ECE7;
+  --muted: #8FA397;
+  --accent: #34D399;
+}
+
+html[data-theme="matcha"] .bg-\[\#1D1918\],
+html[data-theme="matcha"] .bg-\[\#1D1918\]\/95 {
+  background-color: #131B17 !important;
+}
+html[data-theme="matcha"] .bg-\[\#131417\],
+html[data-theme="matcha"] .bg-\[\#131417\]\/95 {
+  background-color: #0D1410 !important;
+}
+html[data-theme="matcha"] .bg-\[\#1A1C21\],
+html[data-theme="matcha"] .bg-\[\#171923\] {
+  background-color: #16211B !important;
+}
+html[data-theme="matcha"] .bg-\[\#212438\] {
+  background-color: #1A2D24 !important;
+}
+html[data-theme="matcha"] .border-\[\#2A2B31\] {
+  border-color: #26362E !important;
+}
+html[data-theme="matcha"] .text-\[\#9A948F\] {
+  color: #93A89C !important;
+}
+
+/* Theme: Indigo Night (Japanese Aizome Deep Blue) */
+html[data-theme="indigo"] {
+  --bg: #111524;
+  --surface: #0C0F1B;
+  --surface-alt: #161B2E;
+  --border: #262E47;
+  --ink: #E8ECF6;
+  --muted: #8E99B8;
+  --accent: #7C9BFF;
+}
+
+html[data-theme="indigo"] .bg-\[\#1D1918\],
+html[data-theme="indigo"] .bg-\[\#1D1918\]\/95 {
+  background-color: #111524 !important;
+}
+html[data-theme="indigo"] .bg-\[\#131417\],
+html[data-theme="indigo"] .bg-\[\#131417\]\/95 {
+  background-color: #0C0F1B !important;
+}
+html[data-theme="indigo"] .bg-\[\#1A1C21\],
+html[data-theme="indigo"] .bg-\[\#171923\] {
+  background-color: #161B2E !important;
+}
+html[data-theme="indigo"] .border-\[\#2A2B31\] {
+  border-color: #262E47 !important;
+}
+html[data-theme="indigo"] .text-\[\#9A948F\] {
+  color: #929DBB !important;
+}
+
+/* Theme: Washi Paper Light (Warm Handmade Paper + Sumi Charcoal Ink) */
+html[data-theme="washi"] {
+  --bg: #F4EFE6;
+  --surface: #FFFFFF;
+  --surface-alt: #EDE6D9;
+  --border: #D9D0C1;
+  --ink: #1F1B18;
+  --muted: #615A52;
+  --accent: #C81E4B;
+}
+
+html[data-theme="washi"] .bg-\[\#1D1918\],
+html[data-theme="washi"] .bg-\[\#1D1918\]\/95 {
+  background-color: #F4EFE6 !important;
+}
+html[data-theme="washi"] .bg-\[\#131417\],
+html[data-theme="washi"] .bg-\[\#131417\]\/95 {
+  background-color: #FFFFFF !important;
+}
+html[data-theme="washi"] .bg-\[\#1A1C21\],
+html[data-theme="washi"] .bg-\[\#171923\],
+html[data-theme="washi"] .bg-\[\#1A1D28\],
+html[data-theme="washi"] .bg-\[\#22242A\] {
+  background-color: #EDE6D9 !important;
+}
+html[data-theme="washi"] .bg-\[\#212438\] {
+  background-color: #E3E8FA !important;
+}
+html[data-theme="washi"] .bg-\[\#2B1620\] {
+  background-color: #FCE7EE !important;
+}
+html[data-theme="washi"] .bg-\[\#0B291F\],
+html[data-theme="washi"] .bg-\[\#102920\] {
+  background-color: #E3F6EE !important;
+}
+html[data-theme="washi"] .bg-\[\#2A2211\] {
+  background-color: #FBF1DB !important;
+}
+html[data-theme="washi"] .bg-\[\#1D233A\],
+html[data-theme="washi"] .bg-\[\#1C2238\] {
+  background-color: #E5EBFC !important;
+}
+html[data-theme="washi"] .border-\[\#2A2B31\] {
+  border-color: #D9D0C1 !important;
+}
+html[data-theme="washi"] .divide-\[\#2A2B31\] > :not([hidden]) ~ :not([hidden]) {
+  border-color: #E3DBCD !important;
+}
+html[data-theme="washi"] .text-\[\#E2DFD8\],
+html[data-theme="washi"] .text-\[\#E2DFD8\]\/90 {
+  color: #1F1B18 !important;
+}
+html[data-theme="washi"] .text-\[\#9A948F\],
+html[data-theme="washi"] .text-\[\#9A948F\]\/60 {
+  color: #5E574F !important;
+}
+html[data-theme="washi"] .text-\[\#FF6B91\] {
+  color: #C81E4B !important;
+}
+html[data-theme="washi"] .text-\[\#6482FF\] {
+  color: #2E48C6 !important;
+}
+html[data-theme="washi"] .text-\[\#2CE09B\] {
+  color: #067A51 !important;
+}
+html[data-theme="washi"] .text-\[\#E6B84C\] {
+  color: #9A6300 !important;
+}
+html[data-theme="washi"] .hover\:bg-\[\#1A1C21\]:hover {
+  background-color: #EDE6D9 !important;
+}
+html[data-theme="washi"] .hover\:text-\[\#E2DFD8\]:hover {
+  color: #1F1B18 !important;
+}
+
+html, body {
   background-color: var(--bg);
   color: var(--ink);
   overflow-x: hidden;
   -webkit-tap-highlight-color: transparent;
-  user-select: none;
+  min-height: 100%;
+  transition: background-color 150ms ease, color 150ms ease;
 }
 
-/* Prevent layout shifts on mobile */
-html, body, #root {
-  height: 100%;
-  width: 100%;
-  position: fixed;
-  overflow: hidden;
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
 }
 
-#root {
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior: none;
-  box-sizing: border-box;
-  padding-top: env(safe-area-inset-top);
-  padding-bottom: env(safe-area-inset-bottom);
-  padding-left: env(safe-area-inset-left);
-  padding-right: env(safe-area-inset-right);
+.font-jp {
+  font-family: var(--font-jp);
 }
 
-/* Custom scrollbar for a cleaner look */
+/* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 4px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -46,10 +183,50 @@ html, body, #root {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #2A2B31;
-  border-radius: 10px;
+  background: var(--border);
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #9A948F;
+  background: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  @page {
+    size: portrait;
+    margin: 12mm;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    overflow: visible !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-sheet-container {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
 }

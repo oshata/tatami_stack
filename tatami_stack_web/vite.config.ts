@@ -1,120 +1,128 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
-import crypto from 'crypto';
-import fs from 'fs';
 import path from 'path';
-import { defineConfig, type Plugin } from 'vite';
-
-function collectFiles(dir: string, rootDir: string): string[] {
-  const entries = fs.readdirSync(dir, { withFileTypes: true });
-  const results: string[] = [];
-
-  for (const entry of entries) {
-    const fullPath = path.join(dir, entry.name);
-    if (entry.isDirectory()) {
-      results.push(...collectFiles(fullPath, rootDir));
-    } else if (entry.isFile()) {
-      const rel = path.relative(rootDir, fullPath).split(path.sep).join('/');
-      if (rel === 'CNAME' || rel === 'sw.js' || entry.name === '.DS_Store') {
-        continue;
-      }
-      results.push(rel);
-    }
-  }
-
-  return results;
-}
-
-function generateServiceWorker(): Plugin {
-  let outDir = '';
-
-  return {
-    name: 'tatami-stack-sw',
-    apply: 'build',
-    configResolved(config) {
-      outDir = path.resolve(config.root, config.build.outDir);
-    },
-    closeBundle() {
-      if (!outDir || !fs.existsSync(outDir)) return;
-
-      const files = collectFiles(outDir, outDir).sort();
-      const hash = crypto.createHash('sha256');
-      for (const rel of files) {
-        hash.update(rel);
-        hash.update(fs.readFileSync(path.join(outDir, rel)));
-      }
-      const cacheVersion = hash.digest('hex').slice(0, 12);
-      const precacheAssets = ['./', ...files.map((rel) => `./${rel}`)];
-
-      const swSource = `const CACHE_NAME = 'tatami-stack-${cacheVersion}';
-const PRECACHE_ASSETS = ${JSON.stringify(precacheAssets, null, 2)};
-
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      const urls = PRECACHE_ASSETS.map((asset) => new URL(asset, self.registration.scope).href);
-      return cache.addAll(urls);
-    }).then(() => self.skipWaiting())
-  );
-});
-
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys
-          .filter((key) => key.startsWith('tatami-stack-') && key !== CACHE_NAME)
-          .map((key) => caches.delete(key))
-      )
-    ).then(() => self.clients.claim())
-  );
-});
-
-self.addEventListener('fetch', (event) => {
-  const { request } = event;
-  if (request.method !== 'GET') return;
-
-  const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return;
-
-  if (request.mode === 'navigate') {
-    event.respondWith(
-      fetch(request)
-        .then((response) => {
-          if (response && response.status === 200) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-          }
-          return response;
-        })
-        .catch(() => caches.match(new URL('./index.html', self.registration.scope).href))
-    );
-    return;
-  }
-
-  event.respondWith(
-    caches.match(request).then((cached) => {
-      if (cached) return cached;
-      return fetch(request).then((response) => {
-        if (response && response.status === 200 && response.type === 'basic') {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-        }
-        return response;
-      });
-    })
-  );
-});
-`;
-
-      fs.writeFileSync(path.join(outDir, 'sw.js'), swSource, 'utf-8');
-    },
-  };
-}
+import { defineConfig } from 'vite';
+import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig({
-  base: './',
-  plugins: [react(), tailwindcss(), generateServiceWorker()],
+  plugins: [
+    react(),
+    tailwindcss(),
+    VitePWA({
+      registerType: 'autoUpdate',
+      includeAssets: [
+        'favicon.ico',
+        'favicon-16x16.png',
+        'favicon-32x32.png',
+        'icon.svg',
+        'icon-maskable.svg',
+        'apple-touch-icon.png',
+        'pwa-192x192.png',
+        'pwa-512x512.png',
+        'pwa-maskable-192x192.png',
+        'pwa-maskable-512x512.png',
+      ],
+      manifest: {
+        id: '/',
+        name: 'Tatami Stack',
+        short_name: 'TatamiStack',
+        description:
+          'A phased Japanese learning studio for Hiragana, Katakana, Kanji, stroke order, and real-world practice.',
+        lang: 'en',
+        dir: 'ltr',
+        theme_color: '#1D1918',
+        background_color: '#1D1918',
+        display: 'standalone',
+        orientation: 'any',
+        start_url: '/',
+        scope: '/',
+        categories: ['education', 'books'],
+        icons: [
+          {
+            src: '/pwa-192x192.png',
+            sizes: '192x192',
+            type: 'image/png',
+            purpose: 'any',
+          },
+          {
+            src: '/pwa-512x512.png',
+            sizes: '512x512',
+            type: 'image/png',
+            purpose: 'any',
+          },
+          {
+            src: '/pwa-maskable-192x192.png',
+            sizes: '192x192',
+            type: 'image/png',
+            purpose: 'maskable',
+          },
+          {
+            src: '/pwa-maskable-512x512.png',
+            sizes: '512x512',
+            type: 'image/png',
+            purpose: 'maskable',
+          },
+        ],
+        shortcuts: [
+          {
+            name: 'Practice Studios',
+            short_name: 'Practice',
+            description: 'Jump into 22 interactive Japanese labs',
+            url: '/?view=practice-hub',
+            icons: [{ src: '/pwa-192x192.png', sizes: '192x192', type: 'image/png' }],
+          },
+          {
+            name: 'Hiragana Stack',
+            short_name: 'Hiragana',
+            description: 'Study Hiragana flashcards and quizzes',
+            url: '/?view=hiragana',
+            icons: [{ src: '/pwa-192x192.png', sizes: '192x192', type: 'image/png' }],
+          },
+          {
+            name: 'Stroke Coach',
+            short_name: 'Strokes',
+            description: 'Animate and trace authentic Japanese strokes',
+            url: '/?view=stroke-coach',
+            icons: [{ src: '/pwa-192x192.png', sizes: '192x192', type: 'image/png' }],
+          },
+        ],
+      },
+      workbox: {
+        maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
+        globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
+        runtimeCaching: [
+          {
+            urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'google-fonts-cache',
+              expiration: {
+                maxEntries: 10,
+                maxAgeSeconds: 60 * 60 * 24 * 365,
+              },
+              cacheableResponse: {
+                statuses: [0, 200],
+              },
+            },
+          },
+          {
+            urlPattern: /^https:\/\/fonts\.gstatic\.com\/.*/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'gstatic-fonts-cache',
+              expiration: {
+                maxEntries: 10,
+                maxAgeSeconds: 60 * 60 * 24 * 365,
+              },
+              cacheableResponse: {
+                statuses: [0, 200],
+              },
+            },
+          },
+        ],
+      },
+    }),
+  ],
   resolve: {
     alias: {
       '@': path.resolve(__dirname, '.'),

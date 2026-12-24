@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#241F1D"/>
+      <stop offset="55%" stop-color="#171518"/>
+      <stop offset="100%" stop-color="#101014"/>
+    </linearGradient>
+    <radialGradient id="crimsonGlow" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#FF3366" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FF3366" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="indigoCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6B87FF"/>
+      <stop offset="100%" stop-color="#3548B8"/>
+    </linearGradient>
+    <linearGradient id="goldCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5CC66"/>
+      <stop offset="100%" stop-color="#C98E24"/>
+    </linearGradient>
+    <linearGradient id="crimsonCard" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#FF4778"/>
+      <stop offset="55%" stop-color="#E62458"/>
+      <stop offset="100%" stop-color="#B81643"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#090708" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <!-- Rounded obsidian lacquer base -->
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad)"/>
+  <rect width="512" height="512" rx="112" fill="url(#crimsonGlow)"/>
+  <!-- Subtle tatami frame accent -->
+  <rect x="28" y="28" width="456" height="456" rx="90" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="4"/>
+
+  <!-- Stacked Study Cards behind hero card -->
+  <g transform="rotate(-9 256 268)">
+    <rect x="114" y="114" width="276" height="284" rx="48" fill="url(#indigoCard)" opacity="0.95"/>
+  </g>
+  <g transform="rotate(7.5 256 268)">
+    <rect x="122" y="114" width="276" height="284" rx="48" fill="url(#goldCard)" opacity="0.96"/>
+  </g>
+
+  <!-- Front Crimson Lacquer Card -->
+  <g filter="url(#cardShadow)">
+    <rect x="116" y="106" width="280" height="296" rx="50" fill="url(#crimsonCard)"/>
+    <rect x="118" y="108" width="276" height="292" rx="48" fill="none" stroke="#FFB3C7" stroke-opacity="0.38" stroke-width="3.5"/>
+  </g>
+
+  <!-- Artisanal Geometric Vector 畳 (Tatami) Glyph -->
+  <g fill="none" stroke="#FAF4EC" stroke-width="19" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Top 田 (4-panel tatami grid) -->
+    <rect x="190" y="148" width="132" height="78" rx="12"/>
+    <line x1="256" y1="150" x2="256" y2="224"/>
+    <line x1="192" y1="187" x2="320" y2="187"/>
+
+    <!-- Middle 冖 (wide roof eave) -->
+    <path d="M162 272 V253 Q162 248 168 248 H344 Q350 248 350 253 V272"/>
+
+    <!-- Bottom 且 (stacked tatami mats on plinth) -->
+    <rect x="194" y="278" width="124" height="78" rx="8"/>
+    <line x1="196" y1="304" x2="316" y2="304" stroke-width="15"/>
+    <line x1="196" y1="330" x2="316" y2="330" stroke-width="15"/>
+    <line x1="162" y1="358" x2="350" y2="358" stroke-width="20"/>
+  </g>
+</svg>
